@@ -17,7 +17,9 @@
 .kan-foot{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:10px}.kan-foot button{font-size:10px;padding:5px 6px}.kan-empty{padding:22px 10px;text-align:center;color:#9299a8;font-size:11px;border:1px dashed #d7dbe5;border-radius:8px}
 .alertpanel{margin:0 16px 12px;padding:14px;border:1px solid #f0d69d;background:#fffaf0;border-radius:9px}.alertpanel h3{margin:0 0 8px;font-size:14px}.alertitem{font-size:12px;padding:7px 0;border-top:1px solid #f0e5c9;line-height:1.5}.alertpanel[hidden]{display:none}
 @media(max-width:1350px){.board{grid-template-columns:repeat(5,minmax(210px,1fr))}}
-@media(max-width:680px){.board{padding:10px;grid-template-columns:repeat(5,minmax(235px,1fr))}.kan-head{position:sticky;top:58px;background:#f7f8fc;z-index:1}}
+@media(max-width:680px){.board{padding:10px;gap:10px;grid-template-columns:repeat(5,84vw);scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scroll-padding:10px}.kan-col{min-width:0;scroll-snap-align:start}.kan-head{position:static;background:#f7f8fc;border-radius:10px 10px 0 0}}
+main{min-width:0}.content,.panel{min-width:0;max-width:100%}
+@media(max-width:680px){html,body{overflow-x:hidden}.top>div:last-child{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;padding-bottom:2px}.top>div:first-child{width:100%}.top input{width:150px;flex:none}.panelhead{flex-wrap:wrap}.dropzone p{overflow-wrap:anywhere}}
 
 .calendar-view{padding:16px}.calendar-view[hidden]{display:none}
 .calendar-toolbar{display:flex;align-items:center;gap:10px;margin:0 0 16px}.calendar-toolbar h3{font-size:18px;margin:0;flex:1;text-align:center}.calendar-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:16px;align-items:start}
