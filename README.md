@@ -2,7 +2,32 @@
 
 Agenda de tareas y producción de CURO Group: prioridades, calendario, tablero por etapas, bandeja de archivos y copias de seguridad (JSON y CSV). Los datos se guardan en Supabase («Curo group Plataforma») y se ven igual desde cualquier dispositivo.
 
-Página estática (`index.html` + `logo.png`), publicada en Vercel.
+Página estática publicada en Vercel. Funciona como Notion: páginas con bloques, base de tareas con varias vistas, plantillas, papelera y buscador rápido.
+
+## Qué tiene (versión 1.0, diciembre 2026)
+
+- **Inicio**: lo que vence hoy, los próximos 7 días, números del avance y lo editado recientemente.
+- **Tareas** con 5 vistas: Tablero (agrupar por etapa, estado, prioridad o proyecto, y reordenar arrastrando), Tabla (editar sin abrir la tarea), Calendario (mes o semana, arrastrar tareas a otro día), Cronograma (barras de inicio a fin, se arrastran y estiran) y Galería.
+- **Filtros** rápidos, por proyecto, por etiqueta, búsqueda y orden. Las preferencias se recuerdan en cada dispositivo.
+- **Cada tarea se abre al costado** y se guarda sola: estado, etapa, prioridad, proyecto, etiquetas, fecha de inicio, fecha límite y hora, repetición, adjuntos y contenido libre.
+- **Editor tipo Notion** en tareas y páginas: escribí «/» para títulos, casillas, listas, desplegables, citas, destacados, separadores, código y subpáginas. Atajos: `# `, `- `, `1. `, `[] `, `> `, `" `, `---`, Tab para sangría, arrastrar bloques con ⋮⋮.
+- **Páginas de notas** con subpáginas (árbol en el menú), iconos y favoritos.
+- **Tareas que se repiten** (cada día, días laborables, semana, 2 semanas, mes, año): al completarla se crea la siguiente.
+- **Plantillas** incluidas (ebook, curso, lanzamiento, mejora de app, notas de reunión, plan semanal) y propias («⋯ → Guardar como plantilla»).
+- **Papelera** con «Deshacer»; se vacía sola a los 30 días.
+- **Buscador rápido** con Ctrl/Cmd + K, tecla N para nueva tarea, modo oscuro, proyectos editables (nombre y color).
+
+## Archivos
+
+- `index.html`: estructura de la página.
+- `css/agenda.css`: diseño (claro, oscuro y celular).
+- `js/base.js`: datos y cambios (repeticiones, papelera, proyectos).
+- `js/editor.js`: editor de bloques.
+- `js/vistas.js`: tablero, tabla, calendario, cronograma y galería.
+- `js/app.js`: menú, inicio, páginas, panel de tarea, plantillas, buscador y atajos.
+- `js/nube.js`, `js/avisos.js`, `js/social.js`: guardado en Supabase, avisos al celular y CURO Social Manager.
+
+Todo (tareas, páginas, plantillas y la lista de proyectos) se guarda en la tabla `agenda_tareas`, una fila por elemento. Cada uno lleva `kind`: tarea (sin valor), `page`, `template` o `config` (la fila 100 guarda los proyectos). Lo borrado lleva `deletedAt`. Los avisos de la mañana solo cuentan tareas que no están en la papelera.
 
 ## Avisos de vencimiento (📲 Avisos)
 
